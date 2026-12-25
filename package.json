@@ -1,0 +1,15 @@
+{
+  "name": "game-of-thrones",
+  "version": "1.0.0",
+  "description": "Offline Kingdom Strategy Game",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
