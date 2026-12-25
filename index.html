@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAME OF THRONES</title>
+<style>
+body{margin:0;background:#10131b;color:#eee;font-family:Arial;text-align:center}
+header{background:#25202b;padding:25px;color:#e5bd72}
+main{padding:20px}
+.card{background:#202633;padding:18px;margin:15px auto;border-radius:12px;max-width:420px}
+button{background:#a77b38;color:white;border:0;padding:12px 20px;border-radius:8px;margin:6px}
+input{padding:12px;margin:6px;border-radius:7px;width:80%}
+</style>
+</head>
+<body>
+<header>
+<h1>👑 GAME OF THRONES</h1>
+<p>حيث تبدأ أسطورة الممالك</p>
+</header>
+<main>
+<div class="card" id="login">
+<h2>تسجيل الدخول</h2>
+<input id="username" placeholder="اسم الحاكم">
+<button onclick="login()">دخول المملكة</button>
+</div>
+<div id="game" hidden>
+<div class="card">
+<h2 id="king"></h2>
+<p>الخزينة: <b id="gold">1000</b> GC</p>
+<p>الدخل اليومي: <b id="income">300</b> GC</p>
+<button onclick="edit()">تعديل السجل</button>
+</div>
+<div class="card">
+<h3>🌍 خريطة العالم</h3>
+<p>خريطة العالم ستضاف في المرحلة القادمة.</p>
+</div>
+</div>
+</main>
+<script>
+function login(){
+let n=document.getElementById('username').value.trim();
+if(!n)return alert('أدخل اسم الحاكم');
+localStorage.setItem('got_king',n);
+localStorage.setItem('got_gold','1000');
+localStorage.setItem('got_income','300');
+localStorage.setItem('got_time',Date.now());
+show();
+}
+function show(){
+document.getElementById('login').hidden=true;
+document.getElementById('game').hidden=false;
+document.getElementById('king').textContent='الحاكم: '+localStorage.getItem('got_king');
+let gold=Number(localStorage.getItem('got_gold')||1000);
+let income=Number(localStorage.getItem('got_income')||300);
+let last=Number(localStorage.getItem('got_time')||Date.now());
+let days=Math.floor((Date.now()-last)/86400000);
+if(days>0){
+gold+=days*income;
+localStorage.setItem('got_gold',gold);
+localStorage.setItem('got_time',last+days*86400000);
+}
+document.getElementById('gold').textContent=gold;
+document.getElementById('income').textContent=income;
+}
+function edit(){
+let g=prompt('أدخل الخزينة GC',localStorage.getItem('got_gold'));
+if(g!==null&&!isNaN(g)&&g.trim()!=='')localStorage.setItem('got_gold',Math.max(0,Number(g)));
+let i=prompt('أدخل الدخل اليومي GC',localStorage.getItem('got_income'));
+if(i!==null&&!isNaN(i)&&i.trim()!=='')localStorage.setItem('got_income',Math.max(0,Number(i)));
+show();
+}
+if(localStorage.getItem('got_king'))show();
+</script>
+</body>
+</html>
